@@ -1,23 +1,32 @@
 import React from "react";
-import { View, Text, StyleSheet, Image, ScrollView, Linking } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Image, Linking } from "react-native";
 
 export default function Detalhes({ route }) {
   const { item } = route.params;
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <Image
-        source={{ uri: item.image }}
+        source={{
+          uri: item.image || "https://via.placeholder.com/500x300?text=Sem+Imagem",
+        }}
         style={styles.img}
-        resizeMode="cover"
       />
 
       <Text style={styles.titulo}>{item.title}</Text>
 
-      <Text style={styles.conteudo}>{item.content}</Text>
+      <Text style={styles.autor}>
+        {item.source?.name ? `Fonte: ${item.source.name}` : "Fonte desconhecida"}
+      </Text>
+
+      <Text style={styles.data}>
+        {new Date(item.publishedAt).toLocaleDateString("pt-BR")}
+      </Text>
+
+      <Text style={styles.descricao}>{item.content || item.description}</Text>
 
       <Text style={styles.link} onPress={() => Linking.openURL(item.url)}>
-        Leia mais no site oficial
+        Ler matéria completa
       </Text>
     </ScrollView>
   );
@@ -26,28 +35,42 @@ export default function Detalhes({ route }) {
 const styles = StyleSheet.create({
   container: {
     padding: 15,
-    backgroundColor: "#fff",
   },
+
   img: {
     width: "100%",
     height: 250,
-    borderRadius: 10,
+    borderRadius: 12,
     marginBottom: 15,
   },
+
   titulo: {
     fontSize: 22,
     fontWeight: "bold",
     marginBottom: 10,
   },
-  conteudo: {
-    fontSize: 16,
+
+  autor: {
+    fontSize: 14,
     color: "#444",
+  },
+
+  data: {
+    fontSize: 12,
+    color: "#666",
     marginBottom: 20,
   },
+
+  descricao: {
+    fontSize: 16,
+    lineHeight: 24,
+    color: "#333",
+  },
+
   link: {
-    color: "blue",
-    textDecorationLine: "underline",
     marginTop: 20,
     fontSize: 16,
+    fontWeight: "bold",
+    color: "#1d4ed8",
   },
 });
